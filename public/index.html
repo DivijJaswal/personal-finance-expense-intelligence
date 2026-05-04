@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Intelligence</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local finance intelligence</p>
+        <h1>Expense Intelligence</h1>
+      </div>
+      <div class="top-actions">
+        <select id="profileSelect" class="profile-select" aria-label="Profile"></select>
+        <input id="profileName" class="profile-input" placeholder="new profile">
+        <button id="switchProfile" type="button" class="secondary">Switch</button>
+        <label class="privacy-toggle">
+          <input id="privacyMode" type="checkbox">
+          Privacy
+        </label>
+        <input id="reportMonth" class="month-input" type="month" value="2026-05" aria-label="Report month">
+        <button id="monthlyReport" type="button" class="secondary">Monthly report</button>
+        <button id="seedDemo" type="button">Seed demo</button>
+        <button id="exportJson" type="button" class="secondary">Export JSON</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpi-grid" aria-label="Financial summary">
+        <article class="kpi">
+          <span>Net balance</span>
+          <strong id="netBalance">--</strong>
+        </article>
+        <article class="kpi">
+          <span>Month income</span>
+          <strong id="monthIncome">--</strong>
+        </article>
+        <article class="kpi">
+          <span>Month spend</span>
+          <strong id="monthSpend">--</strong>
+        </article>
+        <article class="kpi">
+          <span>Savings rate</span>
+          <strong id="savingsRate">--</strong>
+        </article>
+        <article class="kpi alert">
+          <span>Anomalies</span>
+          <strong id="anomalyCount">--</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <div class="panel-head">
+            <h2>Add data</h2>
+            <span id="statusPill" class="status">Ready</span>
+          </div>
+
+          <form id="transactionForm" class="form-grid">
+            <label>
+              Date
+              <input name="occurredAt" type="date" required>
+            </label>
+            <label>
+              Account
+              <input name="accountName" value="HDFC Salary" required>
+            </label>
+            <label>
+              Merchant
+              <input name="merchant" placeholder="Amazon" required>
+            </label>
+            <label>
+              Amount
+              <input name="amount" type="number" step="0.01" placeholder="-1200" required>
+            </label>
+            <label class="wide">
+              Description
+              <input name="description" placeholder="Dinner, rent, salary, transfer">
+            </label>
+            <label>
+              Category
+              <input name="category" placeholder="optional">
+            </label>
+            <button type="submit">Create transaction</button>
+          </form>
+
+          <form id="splitForm" class="compact-form">
+            <h3>Split transaction</h3>
+            <select name="transactionId" id="splitTransaction" required></select>
+            <input name="categoryA" placeholder="Category A" value="Shopping" required>
+            <input name="amountA" type="number" step="0.01" placeholder="Amount A" required>
+            <input name="categoryB" placeholder="Category B" value="Groceries">
+            <input name="amountB" type="number" step="0.01" placeholder="Amount B">
+            <button type="submit">Save split</button>
+          </form>
+
+          <form id="attachmentForm" class="compact-form">
+            <h3>Transaction attachment</h3>
+            <select name="transactionId" id="attachmentTransaction" required></select>
+            <input name="fileName" placeholder="receipt.txt" required>
+            <input name="note" placeholder="Short note">
+            <textarea name="content" rows="3" placeholder="Paste receipt text, link, or local reference"></textarea>
+            <button type="submit">Save attachment</button>
+          </form>
+
+          <form id="budgetForm" class="compact-form">
+            <h3>Budget</h3>
+            <input name="category" placeholder="Category" required>
+            <input name="monthlyLimit" type="number" step="100" placeholder="Monthly limit" required>
+            <input name="alertThreshold" type="number" step="1" value="80" aria-label="Alert threshold">
+            <button type="submit">Save budget</button>
+          </form>
+
+          <form id="ruleForm" class="compact-form">
+            <h3>Rule</h3>
+            <input name="pattern" placeholder="merchant regex" required>
+            <input name="category" placeholder="Category" required>
+            <button id="previewRule" type="button" class="secondary">Preview rule</button>
+            <button type="submit">Save rule</button>
+          </form>
+
+          <form id="csvForm" class="csv-form">
+            <h3>CSV import</h3>
+            <select name="preset" id="importPreset" aria-label="Import preset"></select>
+            <textarea name="csv" rows="7" spellcheck="false">date,account,merchant,description,amount,currency
+2026-05-04,HDFC Salary,BookMyShow,Movie tickets,-1450,INR
+2026-05-05,HDFC Salary,Oracle,Salary,185000,INR</textarea>
+            <button id="stageCsv" type="button" class="secondary">Stage CSV</button>
+            <button type="submit">Import CSV</button>
+          </form>
+
+          <form id="mappingForm" class="compact-form">
+            <h3>Import mapping</h3>
+            <input name="name" placeholder="Mapping name" value="Custom bank CSV">
+            <input name="date" placeholder="date column" value="date">
+            <input name="account" placeholder="account column" value="account">
+            <input name="merchant" placeholder="merchant column" value="merchant">
+            <input name="description" placeholder="description column" value="description">
+            <input name="amount" placeholder="amount column" value="amount">
+            <input name="debit" placeholder="debit column">
+            <input name="credit" placeholder="credit column">
+            <input name="currency" placeholder="currency column" value="currency">
+            <input name="category" placeholder="category column">
+            <button id="previewMapping" type="button" class="secondary">Preview mapping</button>
+            <button type="submit">Save mapping</button>
+          </form>
+
+          <form id="netWorthForm" class="compact-form">
+            <h3>Net worth item</h3>
+            <input name="name" placeholder="Index funds" required>
+            <select name="type">
+              <option value="asset">asset</option>
+              <option value="liability">liability</option>
+            </select>
+            <input name="value" type="number" step="100" placeholder="Value" required>
+            <input name="asOf" type="date">
+            <button type="submit">Save net worth</button>
+          </form>
+
+          <form id="reconcileForm" class="compact-form">
+            <h3>Reconcile account</h3>
+            <select name="accountId" id="reconcileAccount"></select>
+            <input name="statementBalance" type="number" step="0.01" placeholder="Statement balance" required>
+            <input name="statementDate" type="date" required>
+            <button type="submit">Reconcile</button>
+          </form>
+
+          <form id="mlForm" class="compact-form">
+            <h3>Local ML categorizer</h3>
+            <input name="merchant" placeholder="Merchant" required>
+            <input name="description" placeholder="Description">
+            <button type="submit">Predict category</button>
+          </form>
+
+          <form id="queryForm" class="compact-form">
+            <h3>Ask finance data</h3>
+            <input name="query" placeholder="How much did I spend on food in April?" required>
+            <button type="submit">Ask</button>
+          </form>
+
+          <form id="simulatorForm" class="compact-form">
+            <h3>Goal simulator</h3>
+            <input name="diningReduction" type="number" min="0" max="100" value="20" aria-label="Dining reduction">
+            <input name="shoppingReduction" type="number" min="0" max="100" value="15" aria-label="Shopping reduction">
+            <input name="monthlyContribution" type="number" min="0" step="500" value="10000" aria-label="Extra monthly contribution">
+            <button type="submit">Simulate goal</button>
+          </form>
+
+          <form id="scenarioForm" class="compact-form">
+            <h3>Scenario planner</h3>
+            <input name="salaryDeltaPercent" type="number" step="1" value="10" aria-label="Salary change percent">
+            <input name="rentChange" type="number" step="500" value="0" aria-label="Monthly rent change">
+            <input name="cancelMerchants" placeholder="subscriptions to cancel">
+            <input name="oneTimeExpense" type="number" step="500" value="0" aria-label="One-time expense">
+            <input name="investmentContribution" type="number" step="500" value="10000" aria-label="Investment contribution">
+            <button type="submit">Plan scenario</button>
+          </form>
+
+          <form id="savedViewForm" class="compact-form">
+            <h3>Saved view</h3>
+            <input name="name" placeholder="View name" required>
+            <select name="type">
+              <option value="all">all</option>
+              <option value="expense">expense</option>
+              <option value="income">income</option>
+            </select>
+            <input name="category" placeholder="Category filter">
+            <input name="q" placeholder="Merchant or description">
+            <input name="minAmount" type="number" step="100" placeholder="Minimum absolute amount">
+            <button type="submit">Save view</button>
+          </form>
+        </aside>
+
+        <section class="main-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Insights</h2>
+              <span id="generatedAt" class="muted">--</span>
+            </div>
+            <div id="insights" class="insights"></div>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Conflict resolver</h2>
+                <span class="muted">rules vs ML</span>
+              </div>
+              <div id="categoryConflicts" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Cash-flow risk</h2>
+                <span class="muted">45-day buffer</span>
+              </div>
+              <div id="cashFlowRisk" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Change attribution</h2>
+                <span class="muted">month over month</span>
+              </div>
+              <div id="changeAttribution" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Data quality</h2>
+                <span class="muted">local checks</span>
+              </div>
+              <div id="dataQuality" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Forecast backtest</h2>
+                <span class="muted">projected vs actual</span>
+              </div>
+              <div id="forecastBacktest" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Saved views</h2>
+                <span class="muted">search shortcuts</span>
+              </div>
+              <div id="savedViews" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Attachments</h2>
+                <span class="muted">receipt notes</span>
+              </div>
+              <div id="attachments" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Rule versions</h2>
+                <span class="muted">change history</span>
+              </div>
+              <div id="ruleVersions" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Merchant intelligence</h2>
+                <span class="muted">canonical grouping</span>
+              </div>
+              <div id="merchantSummary" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Duplicate review</h2>
+                <span class="muted">exact and fuzzy</span>
+              </div>
+              <div id="duplicates" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Category chart</h2>
+                <span class="muted">donut</span>
+              </div>
+              <canvas id="categoryChart" class="chart" width="420" height="240"></canvas>
+              <div id="categorySpend" class="bar-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Cash-flow trend</h2>
+                <span class="muted">canvas</span>
+              </div>
+              <canvas id="trendChart" class="chart" width="420" height="240"></canvas>
+              <div id="monthlySeries" class="trend compact-trend"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Budget health</h2>
+                <span class="muted">this month</span>
+              </div>
+              <canvas id="budgetChart" class="chart short" width="420" height="170"></canvas>
+              <div id="budgets" class="budget-list"></div>
+              <div id="budgetDrilldown" class="drilldown"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Subscription manager</h2>
+                <span class="muted">detected recurring spend</span>
+              </div>
+              <div id="recurring" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Bill calendar</h2>
+                <span class="muted">predicted</span>
+              </div>
+              <div id="billCalendar" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Net worth</h2>
+                <span class="muted">assets minus liabilities</span>
+              </div>
+              <canvas id="netWorthChart" class="chart short" width="420" height="170"></canvas>
+              <div id="netWorth" class="list"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Anomalies</h2>
+                <span class="muted">statistical flags</span>
+              </div>
+              <div id="anomalies" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Forecast</h2>
+                <span class="muted">next month</span>
+              </div>
+              <div id="forecast" class="forecast-grid"></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Finance answer</h2>
+                <span class="muted">natural language</span>
+              </div>
+              <div id="queryResult" class="list"><p class="empty">Ask a question from the left panel.</p></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Goal simulation</h2>
+                <span class="muted">what-if projection</span>
+              </div>
+              <div id="simulationResult" class="list"><p class="empty">Run a simulator scenario from the left panel.</p></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Import review queue</h2>
+                <span class="muted">staged before commit</span>
+              </div>
+              <div id="importQueue" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Controls output</h2>
+                <span class="muted">rule preview, ML, reconciliation</span>
+              </div>
+              <div id="controlOutput" class="list"><p class="empty">Use the left panel controls.</p></div>
+            </article>
+          </section>
+
+          <section class="split">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Reconciliation</h2>
+                <span class="muted">expected vs statement</span>
+              </div>
+              <div id="reconciliations" class="list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Audit trail</h2>
+                <span class="muted">before/after events</span>
+              </div>
+              <div id="auditTrail" class="list"></div>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Monthly report</h2>
+              <span class="muted">Markdown</span>
+            </div>
+            <textarea id="monthlyReportOutput" class="report-output" rows="10" readonly></textarea>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Recent transactions</h2>
+              <input id="searchBox" class="search" placeholder="Filter merchant or description">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="right">Amount</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

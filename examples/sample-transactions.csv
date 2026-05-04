@@ -1,0 +1,30 @@
+date,account,merchant,description,amount,currency
+2026-01-01,HDFC Salary,Oracle,Monthly salary,185000,INR
+2026-01-02,HDFC Salary,Rent AutoPay,Apartment rent,-52000,INR
+2026-01-03,HDFC Salary,BigBasket,Groceries weekly order,-4100,INR
+2026-01-05,HDFC Salary,Uber,Airport ride,-1450,INR
+2026-01-06,HDFC Salary,Netflix,Streaming subscription,-649,INR
+2026-01-08,HDFC Salary,Amazon,Keyboard and desk accessories,-5900,INR
+2026-01-10,HDFC Salary,Zomato,Dinner order,-1280,INR
+2026-01-15,HDFC Salary,Electricity Board,Power bill,-3900,INR
+2026-02-01,HDFC Salary,Oracle,Monthly salary,185000,INR
+2026-02-02,HDFC Salary,Rent AutoPay,Apartment rent,-52000,INR
+2026-02-03,HDFC Salary,BigBasket,Groceries weekly order,-4400,INR
+2026-02-05,HDFC Salary,Uber,Office commute,-920,INR
+2026-02-06,HDFC Salary,Netflix,Streaming subscription,-649,INR
+2026-02-10,HDFC Salary,Zomato,Dinner order,-1590,INR
+2026-02-12,HDFC Salary,Indigo,Weekend travel booking,-11200,INR
+2026-03-01,HDFC Salary,Oracle,Monthly salary,185000,INR
+2026-03-02,HDFC Salary,Rent AutoPay,Apartment rent,-52000,INR
+2026-03-03,HDFC Salary,BigBasket,Groceries weekly order,-4250,INR
+2026-03-06,HDFC Salary,Netflix,Streaming subscription,-649,INR
+2026-03-08,HDFC Salary,Apollo Pharmacy,Medicines,-2400,INR
+2026-03-10,HDFC Salary,Zomato,Dinner order,-1210,INR
+2026-03-18,HDFC Salary,Amazon,Monitor purchase,-31800,INR
+2026-04-01,HDFC Salary,Oracle,Monthly salary,185000,INR
+2026-04-02,HDFC Salary,Rent AutoPay,Apartment rent,-52000,INR
+2026-04-03,HDFC Salary,BigBasket,Groceries weekly order,-4610,INR
+2026-04-06,HDFC Salary,Netflix,Streaming subscription,-649,INR
+2026-04-09,HDFC Salary,Swiggy,Dinner order,-1390,INR
+2026-04-15,HDFC Salary,Electricity Board,Power bill,-4200,INR
+2026-04-22,HDFC Salary,Apple Store,New phone purchase,-86000,INR

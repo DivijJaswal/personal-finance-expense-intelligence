@@ -1,0 +1,30 @@
+{
+  "name": "personal-finance-expense-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@1.22.22",
+  "description": "Local-first personal finance and expense intelligence app with SQLite storage, categorization, budgets, anomaly detection, and forecasting.",
+  "scripts": {
+    "dev": "node src/server/server.mjs",
+    "start": "node src/server/server.mjs",
+    "seed": "node src/cli/seed.mjs",
+    "import:csv": "node src/cli/importCsv.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e-smoke.mjs",
+    "test:browser": "node test/e2e-browser.mjs",
+    "demo:record": "node scripts/record-demo.mjs",
+    "ci": "yarn test && yarn test:e2e && yarn test:browser"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "personal-finance",
+    "expense-tracking",
+    "sqlite",
+    "budgeting",
+    "anomaly-detection",
+    "cashflow"
+  ]
+}
